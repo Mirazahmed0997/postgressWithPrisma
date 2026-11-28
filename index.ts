@@ -39,5 +39,31 @@ async function userDataById() {
     console.log(userData)
 }
 
+async function updateUserData(){
+    const updateUser= await prisma.users.update({
+        where:{
+            id:2
+        },
+        data:{
+            name:'Partho'
+        }
+    })
+}
 
-userDataById()
+async function updateUsersData(){
+    const updatedData= await prisma.users.updateMany(
+        {
+            where:{
+                ProfilePhoto:null
+            },
+            data:{
+                ProfilePhoto:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgI3fF6_ebdidZr1lnTEvKusZLVuw2ZKsrhm_Xtxn6ZdQlOo9PBRq1v2VW&s=10'
+            }
+        }
+    )
+}
+
+
+// updateUsersData()
+usersData()
+// updateUserData()
