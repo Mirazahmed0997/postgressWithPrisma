@@ -12,7 +12,7 @@ const prisma = new PrismaClient({
     adapter,
 });
 
-async function main() {
+async function createUser() {
     const result= await prisma.users.create({
         data:{
             name:"Isty",
@@ -63,7 +63,19 @@ async function updateUsersData(){
     )
 }
 
+async function deleteUser(){
+    const deletedUser = await prisma.users.delete({
+        where:{
+            id:2
+        }
+    })
 
-// updateUsersData()
+    console.log(deletedUser)
+}
+
+
+// createUser()
 usersData()
+// userDataById()
 // updateUserData()
+// deleteUser()
